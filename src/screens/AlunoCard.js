@@ -1,0 +1,23 @@
+import react from "react-native";
+import { View, Text, Button } from "react-native";
+import { useState } from 'react';
+
+
+export default function AlunoCard({aluno}){
+    const [dados, setdados] = useState(aluno);
+    
+    console.log(aluno);
+        return(
+            <View style={{flex:1, justifyContent: 'center', alignItems:'center'}}>
+            <Text>Nome : {dados.nome}</Text>
+            <Text>Idade: {dados.idade}</Text>
+            <Text>Curso: {dados.curso}</Text>
+            <Text>Cidade: {dados.cidade}</Text>
+            <Text>{dados.idade>= 18 ? "Maior de idade" : "Menor de idade"}</Text>
+            <Button title="Mudar curso para ADS"
+                onPress={() => setdados({
+                    ...dados, curso: "ADS"})}
+            />
+        </View>
+        )
+}
